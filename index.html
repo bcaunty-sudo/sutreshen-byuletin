@@ -70,7 +70,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .cols p{text-align:justify;hyphens:auto}.cols h2{break-after:avoid}.cols p{orphans:4;widows:4}.cols article{border-top:3px solid var(--rule);padding-top:6px;margin-bottom:24px}
 .cols .sent{break-inside:avoid}.cols .sent p{font:400 1.14em/1.4 "Bitter",Georgia,serif;text-align:left;hyphens:manual}
 .pair{max-width:min(1240px,92vw);margin:auto;display:grid;gap:26px}
-.pair>section{display:grid}.pair .w{max-width:none;margin:0;width:100%}#wt{width:fit-content}.watch p:has(+.fest){margin-bottom:0}.watch .fest{text-align:center;font:400 1.45em/1.2 "Oranienbaum",Georgia,serif;margin-top:4px}#pdbl{margin:28px auto 0}
+.pair>section{display:grid}.pair .w{max-width:none;margin:0;width:100%}#wt{width:fit-content}.watch p:has(+.fest){margin-bottom:0}.watch .fest{text-align:center;font:400 1.45em/1.2 "Oranienbaum",Georgia,serif;margin-top:4px}#pdbl{margin:0;max-width:none}
 .watch .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;align-items:center;padding:8px 0 10px}.watch h2{font-size:clamp(27px,3.4vw - 2px,40px);line-height:1.04;text-align:center}.watch p:last-child{margin:0}
 .hd .orn{height:auto;fill:currentColor}.hd .lg{width:clamp(169px,19.5vw,222px)}.hd .sm{display:none;width:min(84px,20.6vw)}.hist .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}.hist .hd span{white-space:nowrap}.hist .hd span:last-child{text-align:right}@media(max-width:560px){.hd .sm{display:block}.hd .lg{display:none}.hist .hd{grid-template-columns:auto auto auto;justify-content:space-between}}
 .hist .w{padding:0;display:grid;}
@@ -84,9 +84,8 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 <section class="stk" id="stk"><div class="w" id="stkw"><div><h2>Акции</h2><div id="stkt"></div></div><div class="ch" id="ch2"><h3>Акциите във фокус</h3><p class="s">Промяна в проценти при затваряне</p><div id="sbars"></div></div></div></section>
 <div class="w cols" id="cols"></div>
 <div class="dbl"></div>
-<div class="pair" id="pair"><section class="watch" id="watch"><div class="w"><h2 id="wh"></h2><div id="wt"></div></div></section>
+<div class="pair" id="pair"><section class="watch" id="watch"><div class="w"><h2 id="wh"></h2><div id="wt"></div></div></section><div class="dbl" id="pdbl"></div>
 <section class="hist" id="hist"><div class="w"><div class="clip"><div class="hd"><span>Из архива</span><svg class="orn lg" viewBox="0 16 322 14" aria-hidden="true"><g id="ol"><path d="M2 23C50 22.4 80 21.05 104 21.05C118 21.05 126 22.25 130 23C126 23.75 118 24.95 104 24.95C80 24.95 50 23.6 2 23Z"/><path d="M134.5 23L141 18.5L147.5 23L141 27.5Z"/></g><circle cx="161" cy="23" r="5.6"/><use href="#ol" transform="translate(322) scale(-1 1)"/></svg><svg class="orn sm" viewBox="72 16 178 14" aria-hidden="true"><g id="os"><path d="M72.0 23C94.0 22.4 106.8 21.05 118.4 21.05C124.2 21.05 127.7 22.25 130 23C127.7 23.75 124.2 24.95 118.4 24.95C106.8 24.95 94.0 23.6 72.0 23Z"/><path d="M134.5 23L141 18.5L147.5 23L141 27.5Z"/></g><circle cx="161" cy="23" r="5.6"/><use href="#os" transform="translate(322) scale(-1 1)"/></svg><span id="hd"></span></div><h2>На този ден</h2><div id="ht"></div></div></div></section></div>
-<div class="dbl" id="pdbl"></div>
 <footer class="w end"><p id="tr"><b>Съвет на деня:</b> <span id="trt"></span></p><p id="note" hidden></p><p class="s src" id="src"></p></footer>
 </main>
 <script type="module">

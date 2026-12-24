@@ -128,10 +128,24 @@ function show(id){
   $("pair").hidden=$("pdbl").hidden=!W&&!H;
   const M=take("Сентимент");if(M)S.push(M);
   $("cols").innerHTML=S.map(s=>`<article${s===M?' class="sent"':""}><h2>${esc(s.h)}</h2>${paras(s.p)}</article>`).join("");
+  corner();
   $("tr").textContent=x.trader?"Съвет на деня: "+x.trader:"";$("src").textContent=x.sources||"";
   $("note").textContent=x.note||"";$("note").hidden=!x.note;
   const i=all.findIndex(a=>a.date===id);$("prev").disabled=i>=all.length-1;$("next").disabled=i<=0;$("pick").value=id;
 }
+// "Сентимент" always sits bottom right: last column, level with the lowest line of the others
+function corner(){
+  const c=$("cols"),m=c.querySelector(".sent");if(!m)return;
+  m.style.cssText="";
+  const cs=getComputedStyle(c),gap=parseFloat(cs.columnGap)||0,w=m.offsetWidth,l=c.getBoundingClientRect().left+parseFloat(cs.paddingLeft);
+  const n=Math.round((c.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight)+gap)/(w+gap));
+  if(n<2)return;
+  if(Math.round((m.getBoundingClientRect().left-l)/(w+gap))<n-1)m.style.breakBefore="column";
+  const low=Math.max(...[...c.querySelectorAll("p")].flatMap(e=>[...e.getClientRects()].map(r=>r.bottom)));
+  const d=low-m.lastElementChild.getBoundingClientRect().bottom;
+  if(d>1)m.style.cssText+=";position:relative;top:"+d+"px";
+}
+new ResizeObserver(corner).observe($("cols"));document.fonts?.ready.then(corner);
 function say(t){$("msg").textContent=t;$("msg").hidden=!t}
 function load(list,live){
   const old=all[0]?.date,atTop=!cur||cur===old;

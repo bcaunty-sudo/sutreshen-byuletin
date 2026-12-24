@@ -70,16 +70,21 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .cols p{text-align:justify;hyphens:auto}.cols h2{break-after:avoid}.cols p{orphans:4;widows:4}.cols article{border-top:3px solid var(--rule);padding-top:6px;margin-bottom:24px}
 .cols .sent{column-span:all;margin:16px 0 0}@media(max-width:680px){.cols .sent{margin-top:0}}.cols .sent p{text-align:left;hyphens:manual;margin:0}.cols .sent p+p{margin-top:.5em}
 .watch .w{border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:-8px;background:var(--field);max-width:min(1240px,92vw);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;align-items:center;padding:28px clamp(22px,3vw,40px)}.watch h2{font-size:clamp(28px,3.4vw,42px);line-height:1.04;text-align:center}.watch p:last-child{margin:0}
-.watch .dbl,.hist .dbl{margin:28px auto 0}.hist .w{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;align-items:center;padding-top:28px}.hist h2{font-size:27px;line-height:1.15}.hist p{margin:0}.hist p+p{margin-top:.5em}.hist b{display:block;font:400 clamp(54px,6vw,76px)/1 "Oranienbaum",Georgia,serif}.hist .w>div:first-child{text-align:center}.hist #ht{font-size:1.12em}.end{padding-block:28px 48px}#tr,#src{font-style:italic}.end p:first-child{font-size:1.15em}.src{color:var(--soft);max-width:none}
+.watch .dbl,.hist .dbl{margin:28px auto 0}.hist .w{padding-block:28px 0;filter:drop-shadow(2px 4px 4px #0005)}
+.clip{max-width:1060px;margin:auto;background:#ebe5d3;padding:38px 54px 40px;display:grid;grid-template-columns:176px minmax(0,1fr);gap:46px;align-items:center;clip-path:polygon(0 2%,4% 0,11% 1.5%,19% .3%,28% 2%,39% .4%,52% 1.6%,64% 0,76% 1.8%,88% .4%,100% 2%,99.5% 24%,100% 47%,99.4% 71%,100% 98%,90% 100%,79% 98.4%,66% 99.8%,53% 98.2%,41% 100%,29% 98.5%,17% 99.8%,7% 98.3%,0 99.5%,.6% 74%,0 50%,.5% 27%)}
+.clip h2{font-size:27px;line-height:1.15;margin-bottom:.35em}.clip p{margin:0;font-size:1.12em}.clip p+p{margin-top:.5em}
+.leaf{border:2px solid var(--rule);background:#f7f3e8;text-align:center;position:relative;box-shadow:4px 4px 0 var(--rule)}.leaf>*{display:block}
+.leaf i{font:700 17px/34px "Oswald","Arial Narrow",sans-serif;background:var(--rule);color:var(--bg);text-transform:uppercase}.leaf b{font:400 100px/.95 "Oranienbaum",Georgia,serif;padding-top:6px}.leaf span{border-top:1px solid var(--rule);margin:0 14px;font:700 20px/36px "Oswald","Arial Narrow",sans-serif}
+.leaf::before{content:"";position:absolute;inset:10px 0 auto;height:14px;background:radial-gradient(circle at 9% 50%,var(--bg) 4.5px,#0000 5px),radial-gradient(circle at 91% 50%,var(--bg) 4.5px,#0000 5px)}.end{padding-block:28px 48px}#tr,#src{font-style:italic}.end p:first-child{font-size:1.15em}.src{color:var(--soft);max-width:none}
 #note{border:2px solid var(--rule);padding:12px 16px;margin-block:0 20px}
-@media(max-width:760px){.hist .w,.stk .w,.watch .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.clip{grid-template-columns:minmax(0,1fr);gap:22px;padding:34px 26px 36px}.leaf{width:176px;margin:auto}.stk .w,.watch .w{grid-template-columns:minmax(0,1fr)}}
 @media print{.bar,#msg{display:none!important}body{font-size:12px}}
 </style>
 <section class="stk" id="stk"><div class="w" id="stkw"><div><h2>Акции</h2><div id="stkt"></div></div><div class="ch" id="ch2"><h3>Акциите във фокус</h3><p class="s">Промяна в проценти при затваряне</p><div id="sbars"></div></div></div></section>
 <div class="w cols" id="cols"></div>
 <div class="dbl"></div>
 <section class="watch" id="watch"><div class="w"><h2 id="wh"></h2><div id="wt"></div></div><div class="dbl"></div></section>
-<section class="hist" id="hist"><div class="w"><div><h2>На този ден</h2><b id="hy"></b></div><div id="ht"></div></div><div class="dbl"></div></section>
+<section class="hist" id="hist"><div class="w"><div class="clip"><div class="leaf" id="leaf" aria-hidden="true"><i id="hm"></i><b id="hd"></b><span id="hy"></span></div><div><h2>На този ден</h2><div id="ht"></div></div></div></div><div class="dbl"></div></section>
 <footer class="w end"><p id="tr"></p><p id="note" hidden></p><p class="s src" id="src"></p></footer>
 </main>
 <script type="module">
@@ -118,7 +123,7 @@ function show(id){
   if(A){$("stkt").innerHTML=paras(A.p,true);$("stkw").classList.toggle("solo",!bars($("sbars"),$("ch2"),x.stocks))}
   const W=take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;
   if(W){$("wh").textContent=W.h;$("wt").innerHTML=paras(W.p)}
-  const H=take("На този ден");$("hist").hidden=!H;if(H){$("ht").innerHTML=paras(H.p);$("hy").textContent=H.p.match(/\d{4}(?= г)/)?.[0]||""}
+  const H=take("На този ден");$("hist").hidden=!H;if(H){$("ht").innerHTML=paras(H.p);const m=H.p.match(/(\d{1,2}) ([а-я]+) (\d{4})(?= г)/);$("leaf").hidden=!m;["hd","hm","hy"].forEach((k,i)=>$(k).textContent=m?m[i+1]:"")}
   const M=take("Сентимент");if(M)S.push(M);
   $("cols").innerHTML=S.map(s=>`<article${s===M?' class="sent"':""}><h2>${esc(s.h)}</h2>${paras(s.p)}</article>`).join("");
   $("tr").textContent=x.trader?"Съвет на деня: "+x.trader:"";$("src").textContent=x.sources||"";

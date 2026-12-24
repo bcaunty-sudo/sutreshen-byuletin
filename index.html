@@ -119,7 +119,7 @@ function show(id){
   if(W){$("wh").textContent=W.h;$("wt").innerHTML=paras(W.p)}
   const M=take("Сентимент");if(M)S.push(M);
   $("cols").innerHTML=S.map(s=>`<article${s===M?' class="sent"':""}><h2>${esc(s.h)}</h2>${paras(s.p)}</article>`).join("");
-  $("tr").textContent=x.trader?"Съвет за деня: "+x.trader:"";$("src").textContent=x.sources||"";
+  $("tr").textContent=x.trader?"Съвет на деня: "+x.trader:"";$("src").textContent=x.sources||"";
   $("note").textContent=x.note||"";$("note").hidden=!x.note;
   const i=all.findIndex(a=>a.date===id);$("prev").disabled=i>=all.length-1;$("next").disabled=i<=0;$("pick").value=id;
 }

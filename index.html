@@ -11,9 +11,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oranienbaum&family=Oswald:wght@400;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&family=Bitter:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-:root{color-scheme:light;--bg:#dedad0;--ink:#191817;--soft:#4c4943;--rule:#191817;--hair:#a9a59b;--up:#1c6b43;--dn:#b3241b;--field:#cfcabe;--k:1}
+:root{--paper:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 -.14'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg);color-scheme:light;--bg:#dedad0;--ink:#191817;--soft:#4c4943;--rule:#191817;--hair:#a9a59b;--up:#1c6b43;--dn:#b3241b;--field:#cfcabe;--k:1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .33 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 -.14'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),var(--bg);color:var(--ink);font:calc(17px*var(--k))/1.58 "Bitter",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:calc(17px*var(--k))/1.58 "Bitter",Georgia,serif;overflow-x:clip}
 h1,h2,h3{font-family:"Bitter",Georgia,serif;margin:0;text-wrap:balance}
 p{margin:0 0 .7em}.w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
 .s{font-family:"PT Sans",Arial,sans-serif;font-size:15px}[hidden]{display:none!important}
@@ -72,8 +72,8 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .pair{max-width:min(1240px,92vw);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair>:only-child,.pair>[hidden]+section,.pair>:has(+[hidden]){grid-column:1/-1;border:0;padding-inline:0}
 .pair>section{display:grid}.pair .w{max-width:none;margin:0;width:100%}.watch{padding-right:28px}.hist{border-left:3px double var(--rule);padding-left:28px}#pdbl{margin:28px auto 0}
 .watch .w{border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:-8px;background:var(--field);display:grid;align-content:center;gap:14px;padding:30px clamp(24px,3vw,40px)}.watch h2{font-size:clamp(28px,3.4vw,42px);line-height:1.04;text-align:center}.watch p:last-child{margin:0}
-.hist .w{padding:0;display:grid;filter:drop-shadow(2px 4px 4px #0005)}
-.clip{background:#ebe5d3;padding:30px 44px 34px;clip-path:polygon(0 2%,4% 0,11% 1.5%,19% .3%,28% 2%,39% .4%,52% 1.6%,64% 0,76% 1.8%,88% .4%,100% 2%,99.5% 24%,100% 47%,99.4% 71%,100% 98%,90% 100%,79% 98.4%,66% 99.8%,53% 98.2%,41% 100%,29% 98.5%,17% 99.8%,7% 98.3%,0 99.5%,.6% 74%,0 50%,.5% 27%)}
+.hist .w{padding:0;display:grid;filter:drop-shadow(0 0 1px #0009) drop-shadow(2px 4px 4px #0005)}
+.clip{background:var(--paper);padding:30px 44px 34px;clip-path:polygon(0 2%,4% 0,11% 1.5%,19% .3%,28% 2%,39% .4%,52% 1.6%,64% 0,76% 1.8%,88% .4%,100% 2%,99.5% 24%,100% 47%,99.4% 71%,100% 98%,90% 100%,79% 98.4%,66% 99.8%,53% 98.2%,41% 100%,29% 98.5%,17% 99.8%,7% 98.3%,0 99.5%,.6% 74%,0 50%,.5% 27%)}
 .hd{display:flex;justify-content:space-between;gap:16px;border-block:1px solid var(--rule);padding:3px 0;font:400 16px "Oswald","Arial Narrow",sans-serif}
 .clip h2{text-align:center;font:400 clamp(38px,4.4vw,50px)/1.1 "Oranienbaum",Georgia,serif;margin:12px 0 10px}.clip p{margin:0;text-align:justify;hyphens:auto}.clip p+p{margin-top:.5em}.clip p:first-child::first-letter{font:700 3.3em/.8 "Bitter",Georgia,serif;float:left;padding:.08em .1em 0 0}.end{padding-block:28px 48px}#tr,#src{font-style:italic}.end p:first-child{font-size:1.15em}.src{color:var(--soft);max-width:none}
 #note{border:2px solid var(--rule);padding:12px 16px;margin-block:0 20px}

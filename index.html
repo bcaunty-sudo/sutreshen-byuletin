@@ -69,20 +69,23 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .cols{columns:3 290px;column-gap:44px;column-rule:1px solid var(--rule);padding-block:34px 28px}.dbl{max-width:min(1240px,92vw);margin:0 auto 28px;border-top:3px double var(--rule)}
 .cols p{text-align:justify;hyphens:auto}.cols h2{break-after:avoid}.cols p{orphans:4;widows:4}.cols article{border-top:3px solid var(--rule);padding-top:6px;margin-bottom:24px}
 .cols .sent{column-span:all;margin:16px 0 0}@media(max-width:680px){.cols .sent{margin-top:0}}.cols .sent p{text-align:left;hyphens:manual;margin:0}.cols .sent p+p{margin-top:.5em}
-.watch .w{border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:-8px;background:var(--field);max-width:min(1240px,92vw);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 40px;align-items:center;padding:28px clamp(22px,3vw,40px)}.watch h2{font-size:clamp(28px,3.4vw,42px);line-height:1.04;text-align:center}.watch p:last-child{margin:0}
-.watch .dbl,.hist .dbl{margin:28px auto 0}.hist .w{padding-block:28px 0;filter:drop-shadow(2px 4px 4px #0005)}
-.clip{max-width:900px;margin:auto;background:#ebe5d3;padding:30px 44px 34px;clip-path:polygon(0 2%,4% 0,11% 1.5%,19% .3%,28% 2%,39% .4%,52% 1.6%,64% 0,76% 1.8%,88% .4%,100% 2%,99.5% 24%,100% 47%,99.4% 71%,100% 98%,90% 100%,79% 98.4%,66% 99.8%,53% 98.2%,41% 100%,29% 98.5%,17% 99.8%,7% 98.3%,0 99.5%,.6% 74%,0 50%,.5% 27%)}
+.pair{max-width:min(1240px,92vw);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair>:only-child,.pair>[hidden]+section,.pair>:has(+[hidden]){grid-column:1/-1;border:0;padding-inline:0}
+.pair>section{display:grid}.pair .w{max-width:none;margin:0;width:100%}.watch{padding-right:28px}.hist{border-left:3px double var(--rule);padding-left:28px}#pdbl{margin:28px auto 0}
+.watch .w{border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:-8px;background:var(--field);display:grid;align-content:center;gap:14px;padding:30px clamp(24px,3vw,40px)}.watch h2{font-size:clamp(28px,3.4vw,42px);line-height:1.04;text-align:center}.watch p:last-child{margin:0}
+.hist .w{padding:0;display:grid;filter:drop-shadow(2px 4px 4px #0005)}
+.clip{background:#ebe5d3;padding:30px 44px 34px;clip-path:polygon(0 2%,4% 0,11% 1.5%,19% .3%,28% 2%,39% .4%,52% 1.6%,64% 0,76% 1.8%,88% .4%,100% 2%,99.5% 24%,100% 47%,99.4% 71%,100% 98%,90% 100%,79% 98.4%,66% 99.8%,53% 98.2%,41% 100%,29% 98.5%,17% 99.8%,7% 98.3%,0 99.5%,.6% 74%,0 50%,.5% 27%)}
 .hd{display:flex;justify-content:space-between;gap:16px;border-block:1px solid var(--rule);padding:3px 0;font:400 16px "Oswald","Arial Narrow",sans-serif}
-.clip h2{text-align:center;font:400 clamp(38px,4.4vw,50px)/1.1 "Oranienbaum",Georgia,serif;margin:12px 0 10px}#ht{columns:2;column-gap:32px;column-rule:1px solid var(--hair)}.clip p{margin:0;text-align:justify;hyphens:auto}.clip p+p{margin-top:.5em}.clip p:first-child::first-letter{font:700 3.3em/.8 "Bitter",Georgia,serif;float:left;padding:.08em .1em 0 0}.end{padding-block:28px 48px}#tr,#src{font-style:italic}.end p:first-child{font-size:1.15em}.src{color:var(--soft);max-width:none}
+.clip h2{text-align:center;font:400 clamp(38px,4.4vw,50px)/1.1 "Oranienbaum",Georgia,serif;margin:12px 0 10px}.clip p{margin:0;text-align:justify;hyphens:auto}.clip p+p{margin-top:.5em}.clip p:first-child::first-letter{font:700 3.3em/.8 "Bitter",Georgia,serif;float:left;padding:.08em .1em 0 0}.end{padding-block:28px 48px}#tr,#src{font-style:italic}.end p:first-child{font-size:1.15em}.src{color:var(--soft);max-width:none}
 #note{border:2px solid var(--rule);padding:12px 16px;margin-block:0 20px}
-@media(max-width:760px){.clip{padding:28px 24px 32px}#ht{columns:1}.stk .w,.watch .w{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.clip{padding:28px 24px 32px}.pair{grid-template-columns:minmax(0,1fr)}.watch{padding:0 0 28px}.hist{border-left:0;border-top:3px double var(--rule);padding:28px 0 0}.stk .w{grid-template-columns:minmax(0,1fr)}}
 @media print{.bar,#msg{display:none!important}body{font-size:12px}}
 </style>
 <section class="stk" id="stk"><div class="w" id="stkw"><div><h2>Акции</h2><div id="stkt"></div></div><div class="ch" id="ch2"><h3>Акциите във фокус</h3><p class="s">Промяна в проценти при затваряне</p><div id="sbars"></div></div></div></section>
 <div class="w cols" id="cols"></div>
 <div class="dbl"></div>
-<section class="watch" id="watch"><div class="w"><h2 id="wh"></h2><div id="wt"></div></div><div class="dbl"></div></section>
-<section class="hist" id="hist"><div class="w"><div class="clip"><div class="hd"><span>Из архива</span><span id="hd"></span></div><h2>На този ден</h2><div id="ht"></div></div></div><div class="dbl"></div></section>
+<div class="pair" id="pair"><section class="watch" id="watch"><div class="w"><h2 id="wh"></h2><div id="wt"></div></div></section>
+<section class="hist" id="hist"><div class="w"><div class="clip"><div class="hd"><span>Из архива</span><span id="hd"></span></div><h2>На този ден</h2><div id="ht"></div></div></div></section></div>
+<div class="dbl" id="pdbl"></div>
 <footer class="w end"><p id="tr"></p><p id="note" hidden></p><p class="s src" id="src"></p></footer>
 </main>
 <script type="module">
@@ -122,6 +125,7 @@ function show(id){
   const W=take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;
   if(W){$("wh").textContent=W.h;$("wt").innerHTML=paras(W.p)}
   const H=take("На този ден");$("hist").hidden=!H;if(H){$("ht").innerHTML=paras(H.p);$("hd").textContent=H.p.match(/\d{1,2} [а-я]+ \d{4} г\./)?.[0]||""}
+  $("pair").hidden=$("pdbl").hidden=!W&&!H;
   const M=take("Сентимент");if(M)S.push(M);
   $("cols").innerHTML=S.map(s=>`<article${s===M?' class="sent"':""}><h2>${esc(s.h)}</h2>${paras(s.p)}</article>`).join("");
   $("tr").textContent=x.trader?"Съвет на деня: "+x.trader:"";$("src").textContent=x.sources||"";

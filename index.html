@@ -70,7 +70,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .cols p{text-align:justify;hyphens:auto}.cols h2{break-after:avoid}.cols p{orphans:4;widows:4}.cols article{border-top:3px solid var(--rule);padding-top:6px;margin-bottom:24px}
 .cols .sent{column-span:all;margin:16px 0 0}@media(max-width:680px){.cols .sent{margin-top:0}}.cols .sent p{text-align:left;hyphens:manual;margin:0}.cols .sent p+p{margin-top:.5em}
 .pair{max-width:min(1240px,92vw);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pair>:only-child,.pair>[hidden]+section,.pair>:has(+[hidden]){grid-column:1/-1;border:0;padding-inline:0}
-.pair>section{display:grid}.pair .w{max-width:none;margin:0;width:100%}.watch{padding-right:28px}.hist{border-left:3px double var(--rule);padding-left:28px}#pdbl{margin:28px auto 0}
+.pair>section{display:grid}.pair .w{max-width:none;margin:0;width:100%}.watch{padding-right:28px}.watch .fest{text-align:center;font:400 1.75em/1.2 "Oranienbaum",Georgia,serif;margin-top:14px}.hist{border-left:3px double var(--rule);padding-left:28px}#pdbl{margin:28px auto 0}
 .watch .w{border:2px solid var(--rule);outline:1px solid var(--rule);outline-offset:-8px;background:var(--field);display:grid;align-content:center;gap:14px;padding:30px clamp(24px,3vw,40px)}.watch h2{font-size:clamp(28px,3.4vw,42px);line-height:1.04;text-align:center}.watch p:last-child{margin:0}
 .hist .w{padding:0;display:grid;}
 .clip{border:30px solid #0000;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2790%27%20height%3D%2790%27%20viewBox%3D%270%200%2090%2090%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23191817%27%3E%3Cpath%20stroke-width%3D%272%27%20d%3D%27M19%201H71A18%2018%200%200%200%2089%2019V71A18%2018%200%200%200%2071%2089H19A18%2018%200%200%200%201%2071V19A18%2018%200%200%200%2019%201Z%27/%3E%3Cpath%20stroke-width%3D%271%27%20d%3D%27M25.5%207.5H64.5A18%2018%200%200%200%2082.5%2025.5V64.5A18%2018%200%200%200%2064.5%2082.5H25.5A18%2018%200%200%200%207.5%2064.5V25.5A18%2018%200%200%200%2025.5%207.5Z%27/%3E%3C/g%3E%3C/svg%3E") 30 stretch;padding:4px 16px 6px}
@@ -123,7 +123,7 @@ function show(id){
   const A=take("Акции");$("stk").hidden=!A;
   if(A){$("stkt").innerHTML=paras(A.p,true);$("stkw").classList.toggle("solo",!bars($("sbars"),$("ch2"),x.stocks))}
   const W=take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;
-  if(W){$("wh").textContent=W.h;$("wt").innerHTML=paras(W.p)}
+  if(W){$("wh").textContent=W.h;let fest="";const wp=W.p.replace(/((?:затваря|затворен)[^.]*?),? заради ([^.]+)\./,(_,a,b)=>{fest=b.replace(/^Деня /,"Ден ");return a+"."});$("wt").innerHTML=paras(wp)+(fest?`<p class="fest">${esc(fest)}</p>`:"")}
   const H=take("На този ден");$("hist").hidden=!H;if(H){$("ht").innerHTML=paras(H.p);$("hd").textContent=H.p.match(/\d{1,2} [а-я]+ \d{4} г\./)?.[0]||""}
   $("pair").hidden=$("pdbl").hidden=!W&&!H;
   const M=take("Сентимент");if(M)S.push(M);

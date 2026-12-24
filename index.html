@@ -76,7 +76,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .hist .w{padding:0;display:grid;}
 .clip{border:30px solid #0000;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2790%27%20height%3D%2790%27%20viewBox%3D%270%200%2090%2090%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23191817%27%3E%3Cpath%20stroke-width%3D%272%27%20d%3D%27M19%201H71A18%2018%200%200%200%2089%2019V71A18%2018%200%200%200%2071%2089H19A18%2018%200%200%200%201%2071V19A18%2018%200%200%200%2019%201Z%27/%3E%3Cpath%20stroke-width%3D%271%27%20d%3D%27M25.5%207.5H64.5A18%2018%200%200%200%2082.5%2025.5V64.5A18%2018%200%200%200%2064.5%2082.5H25.5A18%2018%200%200%200%207.5%2064.5V25.5A18%2018%200%200%200%2025.5%207.5Z%27/%3E%3C/g%3E%3C/svg%3E") 30 stretch;padding:4px 16px 6px}
 .hd{display:flex;justify-content:space-between;gap:16px;border-block:1px solid var(--rule);padding:3px 0;font:400 16px "Oswald","Arial Narrow",sans-serif}
-.clip h2{text-align:center;font:400 clamp(38px,4.4vw,50px)/1.1 "Oranienbaum",Georgia,serif;margin:12px 0 10px}#ht{columns:2;column-gap:36px;column-rule:1px solid var(--hair)}.clip p{margin:0;text-align:justify;hyphens:auto}.clip p+p{margin-top:.5em}.clip p:first-child::first-letter{font:700 3.3em/.8 "Bitter",Georgia,serif;float:left;padding:.08em .1em 0 0}.end{padding-block:28px 48px}#tr,#src{font-style:italic}#main #tr{font-size:calc(18.55px*var(--k,1))}.end p:first-child{font-size:1.15em}.src{color:var(--soft);max-width:none}
+.clip h2{text-align:center;font:400 clamp(38px,4.4vw,50px)/1.1 "Oranienbaum",Georgia,serif;margin:12px 0 10px}#ht{columns:2;column-gap:36px;column-rule:1px solid var(--hair)}.clip p{margin:0;text-align:justify;hyphens:auto}.clip p+p{margin-top:.5em}.clip p:first-child::first-letter{font:700 3.3em/.8 "Bitter",Georgia,serif;float:left;padding:.08em .1em 0 0}.end{padding-block:28px 48px}#tr,#src{font-style:italic}#trh{font-size:27px;line-height:1.15;margin:0 0 .35em}#main #tr{font-size:calc(18.55px*var(--k,1))}.end p:first-child{font-size:1.15em}.src{color:var(--soft);max-width:none}
 #note{border:2px solid var(--rule);padding:12px 16px;margin-block:0 20px}
 @media(max-width:760px){.clip{padding:2px 0 4px}#ht{columns:1}.watch .w{grid-template-columns:minmax(0,1fr)}.stk .w{grid-template-columns:minmax(0,1fr)}}
 @media print{.bar,#msg{display:none!important}body{font-size:12px}}
@@ -87,7 +87,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 <div class="pair" id="pair"><section class="watch" id="watch"><div class="w"><h2 id="wh"></h2><div id="wt"></div></div></section>
 <section class="hist" id="hist"><div class="w"><div class="clip"><div class="hd"><span>Из архива</span><svg class="orn lg" viewBox="0 16 322 14" aria-hidden="true"><g id="ol"><path d="M2 23C50 22.4 80 21.05 104 21.05C118 21.05 126 22.25 130 23C126 23.75 118 24.95 104 24.95C80 24.95 50 23.6 2 23Z"/><path d="M134.5 23L141 18.5L147.5 23L141 27.5Z"/></g><circle cx="161" cy="23" r="5.6"/><use href="#ol" transform="translate(322) scale(-1 1)"/></svg><svg class="orn sm" viewBox="72 16 178 14" aria-hidden="true"><g id="os"><path d="M72.0 23C94.0 22.4 106.8 21.05 118.4 21.05C124.2 21.05 127.7 22.25 130 23C127.7 23.75 124.2 24.95 118.4 24.95C106.8 24.95 94.0 23.6 72.0 23Z"/><path d="M134.5 23L141 18.5L147.5 23L141 27.5Z"/></g><circle cx="161" cy="23" r="5.6"/><use href="#os" transform="translate(322) scale(-1 1)"/></svg><span id="hd"></span></div><h2>На този ден</h2><div id="ht"></div></div></div></section></div>
 <div class="dbl" id="pdbl"></div>
-<footer class="w end"><p id="tr"></p><p id="note" hidden></p><p class="s src" id="src"></p></footer>
+<footer class="w end"><h2 id="trh">Съвет на деня</h2><p id="tr"></p><p id="note" hidden></p><p class="s src" id="src"></p></footer>
 </main>
 <script type="module">
 {
@@ -129,7 +129,7 @@ function show(id){
   $("pair").hidden=$("pdbl").hidden=!W&&!H;
   const M=take("Сентимент");if(M)S.push(M);
   $("cols").innerHTML=S.map(s=>`<article${s===M?' class="sent"':""}><h2>${esc(s.h)}</h2>${paras(s.p)}</article>`).join("");
-  $("tr").textContent=x.trader?"Съвет на деня: "+x.trader:"";$("src").textContent=x.sources||"";
+  $("tr").textContent=x.trader||"";$("trh").hidden=!x.trader;$("src").textContent=x.sources||"";
   $("note").textContent=x.note||"";$("note").hidden=!x.note;
   const i=all.findIndex(a=>a.date===id);$("prev").disabled=i>=all.length-1;$("next").disabled=i<=0;$("pick").value=id;
 }

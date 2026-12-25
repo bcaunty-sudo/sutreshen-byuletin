@@ -52,7 +52,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 <style>
 .lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);padding-block:14px 34px}
 .lead h2{font-weight:700;font-size:clamp(28px,3.75vw,46px);line-height:1.06;margin-bottom:.4em}
-.deck{font:700 1.2em/1.32 "Bitter",Georgia,serif}#more p{text-align:justify;hyphens:auto}#more p:first-child::first-letter{font:700 3.5em/.8 "Bitter",Georgia,serif;float:left;padding:.07em .1em 0 0}.solo{grid-template-columns:minmax(0,800px)}
+.deck{font:700 1.2em/1.32 "Bitter",Georgia,serif}.lead h2:has(+.deck:not([hidden])){margin-bottom:.15em}#more p{text-align:justify;hyphens:auto}#more p:first-child::first-letter{font:700 3.5em/.8 "Bitter",Georgia,serif;float:left;padding:.07em .1em 0 0}.solo{grid-template-columns:minmax(0,800px)}
 .ch h3{font-size:23px;margin-bottom:2px}.ch .s{color:var(--soft)}
 .row{display:grid;grid-template-columns:minmax(76px,118px) minmax(0,1fr) 62px;gap:10px;align-items:center;min-height:33px;border-top:1px solid var(--hair);font:16px "PT Sans",Arial,sans-serif}
 .tr{position:relative;height:15px}.tr::before{content:"";position:absolute;left:50%;inset-block:-9px;border-left:1px solid var(--rule)}

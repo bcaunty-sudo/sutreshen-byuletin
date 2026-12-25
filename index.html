@@ -116,7 +116,7 @@ function show(id){
   const L=take("Двигател на деня"),body=L?L.p:(x.intro||S.shift()?.p||""),ss=sent(body.replace(/\n/g," ")),f=ss.shift()||"";
   const cut=f.length>95?f.search(/, (?:след като|защото|докато|но|а|(?:подкрепен|воден|натиснат|тласнат|подтикнат)[аио]? от) /):-1;
   $("head").textContent=cut>25?f.slice(0,cut):f.replace(/\.$/,"");
-  $("deck").textContent=cut>25?cap(f.slice(cut+2)):"";$("deck").hidden=cut<=25;
+  const dk=cut>25?cap(f.slice(cut+2)):L&&ss.length>1&&ss[0].length<=200?ss.shift():"";$("deck").textContent=dk;$("deck").hidden=!dk;
   $("hi").textContent=L?x.intro||"":"";$("hi").hidden=!L;
   $("more").innerHTML=paras(ss.join(" "));
   $("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),x.figures));

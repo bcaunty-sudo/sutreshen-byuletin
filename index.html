@@ -114,7 +114,7 @@ function show(id){
   const q=(x.figures||[]).filter(f=>Number.isFinite(f.pct)&&!/^(Russell|WTI)/.test(f.label));$("tape").hidden=!q.length;
   $("tape").innerHTML=q.map(f=>`<span><b>${esc(f.label.replace(" 24 ч.",""))}</b> <i class="${f.pct<0?"d":"u"}">${f.pct<0?"▼":"▲"}</i> ${esc(num(Math.abs(f.pct)))}%</span>`).join("");
   const L=take("Двигател на деня"),body=L?L.p:(x.intro||S.shift()?.p||""),ss=sent(body.replace(/\n/g," ")),f=ss.shift()||"";
-  const cut=f.length>95?f.search(/, (?:след като|защото|докато|но|а) /):-1;
+  const cut=f.length>95?f.search(/, (?:след като|защото|докато|но|а|(?:подкрепен|воден|натиснат|тласнат|подтикнат)[аио]? от) /):-1;
   $("head").textContent=cut>25?f.slice(0,cut):f.replace(/\.$/,"");
   $("deck").textContent=cut>25?cap(f.slice(cut+2)):"";$("deck").hidden=cut<=25;
   $("hi").textContent=L?x.intro||"":"";$("hi").hidden=!L;

@@ -104,7 +104,7 @@ const bars=(el,box,list)=>{
   el.innerHTML=ok.map(x=>{const c=x.pct<0?"d":Math.abs(x.pct)<.05?"f":"";return `<div class="row"><span>${esc(x.label)}</span><span class="tr"><i class="${x.pct<0?"d":""}" style="width:${Math.max(.6,Math.abs(x.pct)/mx*49)}%"></i></span><b class="${c}">${x.pct<0?"−":"+"}${esc(num(Math.abs(x.pct)))}%</b></div>`}).join("");
   return !!ok.length;
 };
-const paras=(t,stocks)=>(stocks?sent(t):String(t).split("\n")).filter(Boolean).map(p=>`<p>${esc(p).replace(/^([A-Z]{1,5})(?= \()/,"<b>$1</b>")}</p>`).join("");
+const paras=(t,stocks)=>(stocks?sent(t).reduce((g,s)=>{!g.length||/^[A-Z]{1,5}(?= [(а-я])/.test(s)?g.push(s):g[g.length-1]+=" "+s;return g},[]):String(t).split("\n")).filter(Boolean).map(p=>`<p>${esc(p).replace(/^([A-Z]{1,5})(?= \()/,"<b>$1</b>")}</p>`).join("");
 
 function show(id){
   const x=all.find(a=>a.date===id);if(!x)return;cur=id;

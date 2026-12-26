@@ -66,7 +66,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 <style>
 .stk .w{border-block:3px double var(--rule);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);padding:28px 0;max-width:min(1240px,92vw)}
 .stk h2,.cols h2{font-size:27px;line-height:1.15;margin-bottom:.35em}.stk .solo{grid-template-columns:minmax(0,800px)}
-.cols{columns:3 290px;column-gap:44px;column-rule:1px solid var(--rule);padding-block:34px 28px}.dbl{max-width:min(1240px,92vw);margin:0 auto 28px;border-top:3px double var(--rule)}
+.cols{columns:3 290px;column-gap:44px;column-rule:1px solid var(--rule);padding-block:34px 28px}.dbl{max-width:min(1240px,92vw);margin:0 auto 28px;border-top:3px double var(--rule)}#cdbl{margin-bottom:0}
 .cols p{text-align:justify;hyphens:auto}.cols h2{break-after:avoid}.cols p{orphans:4;widows:4}.cols article{border-top:3px solid var(--rule);padding-top:6px;margin-bottom:24px}
 .cols .sent{break-inside:avoid}.cols .sent p{font:400 1.14em/1.4 "Bitter",Georgia,serif;text-align:left;hyphens:manual}
 .pair{max-width:min(1240px,92vw);margin:auto;display:grid;gap:26px}
@@ -81,7 +81,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 @media(max-width:760px){.clip{padding:30px 28px 32px}#ht{columns:1}.watch .w{grid-template-columns:minmax(0,1fr)}.stk .w{grid-template-columns:minmax(0,1fr)}}
 @media print{.bar,#msg{display:none!important}body{font-size:12px}}
 </style>
-<section class="stk" id="stk"><div class="w" id="stkw"><div><h2>Акции</h2><div id="stkt"></div></div><div class="ch" id="ch2"><h3>Акциите във фокус</h3><p class="s">Промяна в проценти при затваряне</p><div id="sbars"></div></div></div></section>
+<section class="stk" id="stk"><div class="w" id="stkw"><div><h2>Акции</h2><div id="stkt"></div></div><div class="ch" id="ch2"><h3>Акциите във фокус</h3><p class="s">Промяна в проценти при затваряне</p><div id="sbars"></div></div></div></section><div class="dbl" id="cdbl" hidden></div>
 <div class="w cols" id="cols"></div>
 <div class="dbl"></div>
 <div class="pair" id="pair"><section class="watch" id="watch"><div class="w"><h2 id="wh"></h2><div id="wt"></div></div></section><div class="dbl" id="pdbl"></div>
@@ -120,7 +120,7 @@ function show(id){
   $("hi").textContent=L?x.intro||"":"";$("hi").hidden=!L;
   $("more").innerHTML=paras(ss.join(" "));
   $("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),x.figures));
-  const A=take("Акции");$("stk").hidden=!A;
+  const A=take("Акции");$("stk").hidden=!A;$("cdbl").hidden=!!A;
   if(A){$("stkt").innerHTML=paras(A.p,true);$("stkw").classList.toggle("solo",!bars($("sbars"),$("ch2"),x.stocks))}
   const W=take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;
   if(W){$("wh").textContent=W.h;let fest="";const wp=W.p.replace(/((?:затваря|затворен)[^.]*?),? заради ([^.]+)\./,(_,a,b)=>{fest=b.replace(/^Деня /,"Ден ");return a+"."});$("wt").innerHTML=paras(wp)+(fest?`<p class="fest">${esc(fest)}</p>`:"")}

@@ -180,10 +180,13 @@ for(const h of H)jobs.push([h,"marginBottom",ix(h.getBoundingClientRect()),1,par
 const sum=Array(n).fill(0);for(const q of jobs)sum[q[2]]+=q[3];const todo=jobs.filter(q=>miss[q[2]]>1.5);if(!todo.length)return;
 const h0=parseFloat(s.height);C.style.columnFill="auto";for(const[e,k,x,w,m]of todo)e.style[k]=m+(miss[x]-.5)*w/sum[x]+"px";
 for(const x of[0,3,6]){C.style.height=h0+x+"px";if(scan().k===o.k&&C.scrollWidth<=C.clientWidth+1)return}clear()}
-let ecW=0;new ResizeObserver(()=>{const w=document.getElementById("cols").clientWidth;if(w!==ecW){ecW=w;evenCols()}}).observe(document.getElementById("cols"));
-new MutationObserver(evenCols).observe(document.getElementById("cols"),{childList:true});
-new MutationObserver(evenCols).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});
-if(document.fonts){document.fonts.ready.then(evenCols);document.fonts.addEventListener("loadingdone",evenCols)}
+/* „Движенията за деня“ е на реда на голямото заглавие */
+function leadLevel(){const c=document.getElementById("ch1"),h=document.querySelector("#lead h2"),k=c.querySelector("h3");c.style.marginTop="";if(!c.offsetWidth||!h||!h.offsetWidth||c.getBoundingClientRect().left<h.getBoundingClientRect().right-4)return;
+const base=e=>{const s=document.createElement("span");s.style.display="inline-block";e.prepend(s);const y=s.getBoundingClientRect().bottom;s.remove();return y},d=base(h)-base(k);if(d>0)c.style.marginTop=d+"px"}
+let ecW=0;new ResizeObserver(()=>{const w=document.getElementById("cols").clientWidth;if(w!==ecW){ecW=w;evenCols();leadLevel()}}).observe(document.getElementById("cols"));
+new MutationObserver(()=>{evenCols();leadLevel()}).observe(document.getElementById("cols"),{childList:true});
+new MutationObserver(()=>{evenCols();leadLevel()}).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});
+if(document.fonts){document.fonts.ready.then(()=>{evenCols();leadLevel()});document.fonts.addEventListener("loadingdone",()=>{evenCols();leadLevel()})}
 /* „На фокус“ е широк колкото текста в колоните горе */
 new ResizeObserver(()=>{const c=document.getElementById("cols"),s=getComputedStyle(c),v=c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);if(v>0)for(const i of["watch","stk"])document.getElementById(i).style.setProperty("--cw",v+"px")}).observe(document.getElementById("cols"));
 new MutationObserver(festFix).observe(document.getElementById("wt"),{childList:true});

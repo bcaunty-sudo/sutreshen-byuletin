@@ -174,7 +174,7 @@ clear=()=>{C.style.height=C.style.columnFill="";for(const e of[...A,...H])e.styl
 if(!A.length||!C.clientWidth)return;const s=getComputedStyle(C),g=parseFloat(s.columnGap),cw=parseFloat(s.columnWidth),L=C.getBoundingClientRect().left+parseFloat(s.paddingLeft),W=C.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),n=Math.min(parseInt(s.columnCount)||3,Math.max(1,Math.floor((W+g)/(cw+g))));if(n<2)return;
 const st=(W+g)/n,ix=r=>Math.floor((r.left-L+2)/st),top=C.getBoundingClientRect().top+parseFloat(s.paddingTop),R=document.createRange();
 const scan=()=>{const b=Array(n).fill(0);let k="";for(const p of C.querySelectorAll("article p")){R.selectNodeContents(p);const c=Array(n+1).fill(0);for(const r of R.getClientRects())if(r.width>1){const x=Math.min(n,ix(r));c[x]=1;if(x<n)b[x]=Math.max(b[x],r.bottom)}k+=c.join("")+"|"}return{b,k}};
-const o=scan();if(o.b.some(v=>!v))return;const T=Math.max(...o.b),miss=o.b.map(v=>T-v);if(Math.max(...miss)>62)return;
+const o=scan();if(o.b.some(v=>!v))return;const T=Math.max(...o.b),miss=o.b.map(v=>T-v);if(Math.max(...miss)>70)return;
 const jobs=[];A.forEach((a,i)=>{const r=a.getClientRects()[0];if(i&&r.top-top>4)jobs.push([a,"marginTop",ix(r),2,parseFloat(getComputedStyle(A[i-1]).marginBottom)])});
 for(const h of H)jobs.push([h,"marginBottom",ix(h.getBoundingClientRect()),1,parseFloat(getComputedStyle(h).marginBottom)]);
 const sum=Array(n).fill(0);for(const q of jobs)sum[q[2]]+=q[3];const todo=jobs.filter(q=>miss[q[2]]>1.5);if(!todo.length)return;

@@ -165,6 +165,22 @@ data();
 function abbr(h,on){return on?h.replace(/\d{1,2}:\d{2}|[A-Za-zА-Яа-я]+/g,w=>/^([A-ZА-Я]{2,6}|\d.*)$/.test(w)&&!["САЩ","ЕС","AI"].includes(w)?`<b class="ab">${w}</b>`:w):h}
 /* празникът се центрира спрямо самите редове текст */
 function festFix(){const w=document.getElementById("wt"),f=w.querySelector(".fest");let L=1e9,R=0;w.querySelectorAll("p:not(.fest)").forEach(p=>{const r=document.createRange();r.selectNodeContents(p);for(const c of r.getClientRects())if(c.width){L=Math.min(L,c.left);R=Math.max(R,c.right)}});if(R<=L)return;if(f){f.style.transform="";const b=f.getBoundingClientRect();f.style.transform="translateX("+((L+R)/2-(b.left+b.right)/2)+"px)"}}
+/* Колоните свършват на един ред: липсващото (до ~2 реда) се разпределя между секциите в колоната */
+function evenCols(){const C=document.getElementById("cols"),A=[...C.querySelectorAll("article")],H=A.map(a=>a.querySelector("h2")).filter(Boolean),
+clear=()=>{C.style.height=C.style.columnFill="";for(const e of[...A,...H])e.style.marginTop=e.style.marginBottom=""};clear();
+if(!A.length||!C.clientWidth)return;const s=getComputedStyle(C),g=parseFloat(s.columnGap),cw=parseFloat(s.columnWidth),L=C.getBoundingClientRect().left+parseFloat(s.paddingLeft),W=C.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight),n=Math.min(parseInt(s.columnCount)||3,Math.max(1,Math.floor((W+g)/(cw+g))));if(n<2)return;
+const st=(W+g)/n,ix=r=>Math.floor((r.left-L+2)/st),top=C.getBoundingClientRect().top+parseFloat(s.paddingTop),R=document.createRange();
+const scan=()=>{const b=Array(n).fill(0);let k="";for(const p of C.querySelectorAll("article p")){R.selectNodeContents(p);const c=Array(n+1).fill(0);for(const r of R.getClientRects())if(r.width>1){const x=Math.min(n,ix(r));c[x]=1;if(x<n)b[x]=Math.max(b[x],r.bottom)}k+=c.join("")+"|"}return{b,k}};
+const o=scan();if(o.b.some(v=>!v))return;const T=Math.max(...o.b),miss=o.b.map(v=>T-v);if(Math.max(...miss)>62)return;
+const jobs=[];A.forEach((a,i)=>{const r=a.getClientRects()[0];if(i&&r.top-top>4)jobs.push([a,"marginTop",ix(r),2,parseFloat(getComputedStyle(A[i-1]).marginBottom)])});
+for(const h of H)jobs.push([h,"marginBottom",ix(h.getBoundingClientRect()),1,parseFloat(getComputedStyle(h).marginBottom)]);
+const sum=Array(n).fill(0);for(const q of jobs)sum[q[2]]+=q[3];const todo=jobs.filter(q=>miss[q[2]]>1.5);if(!todo.length)return;
+const h0=parseFloat(s.height);C.style.columnFill="auto";for(const[e,k,x,w,m]of todo)e.style[k]=m+(miss[x]-.5)*w/sum[x]+"px";
+for(const x of[0,3,6]){C.style.height=h0+x+"px";if(scan().k===o.k&&C.scrollWidth<=C.clientWidth+1)return}clear()}
+let ecW=0;new ResizeObserver(()=>{const w=document.getElementById("cols").clientWidth;if(w!==ecW){ecW=w;evenCols()}}).observe(document.getElementById("cols"));
+new MutationObserver(evenCols).observe(document.getElementById("cols"),{childList:true});
+new MutationObserver(evenCols).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});
+if(document.fonts){document.fonts.ready.then(evenCols);document.fonts.addEventListener("loadingdone",evenCols)}
 /* „На фокус“ е широк колкото текста в колоните горе */
 new ResizeObserver(()=>{const c=document.getElementById("cols"),s=getComputedStyle(c),v=c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);if(v>0)document.getElementById("watch").style.setProperty("--cw",v+"px")}).observe(document.getElementById("cols"));
 new MutationObserver(festFix).observe(document.getElementById("wt"),{childList:true});

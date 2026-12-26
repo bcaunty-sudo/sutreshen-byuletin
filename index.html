@@ -96,6 +96,8 @@ const day=d=>{const[y,m,n]=String(d).split("-").map(Number);return new Date(y,m-
 /* Почивни дни на NYSE до края на 2028 (nyse.com/markets/hours-calendars) */
 const SHUT="2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24 2028-01-17 2028-02-21 2028-04-14 2028-05-29 2028-06-19 2028-07-04 2028-09-04 2028-11-23 2028-12-25".split(" ");
 const lastSes=d=>{const x=day(d),iso=()=>[x.getFullYear(),x.getMonth()+1,x.getDate()].map(n=>String(n).padStart(2,"0")).join("-");do x.setDate(x.getDate()-1);while(x.getDay()%6===0||SHUT.includes(iso()));return x};
+/* „Празнично“ е броят в деня след празник: той отразява деня, в който борсата е била затворена */
+const edition=d=>{const y=day(d);if(y.getDay()===0)return"Неделно";y.setDate(y.getDate()-1);return SHUT.includes([y.getFullYear(),y.getMonth()+1,y.getDate()].map(n=>String(n).padStart(2,"0")).join("-"))?"Празнично":"Ежедневно"};
 const long=d=>day(d).toLocaleDateString("bg-BG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),num=n=>Number(n).toLocaleString("bg-BG",{maximumFractionDigits:2});
 const sent=t=>t.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/);
@@ -120,7 +122,7 @@ function show(id){
   const cut=f.length>95?[...f.matchAll(/, (?:след като|защото|докато|но|а|(?:подкрепен|воден|натиснат|тласнат|подтикнат)[аио]? от) /g)].map(m=>m.index).filter((v,k)=>!k||v<=95).pop()??-1:-1;
   $("head").textContent=cut>25?f.slice(0,cut):f.replace(/\.$/,"");
   const dk=cut>25?cap(f.slice(cut+2)):L&&f.length<=95&&ss.length>1&&ss[0].length<=200&&ss.slice(1).join(" ").length>=250?ss.shift():"";$("deck").textContent=dk;$("deck").hidden=!dk;
-  $("hi").textContent=(day(x.date).getDay()===0?"Неделно":SHUT.includes(x.date)?"Празнично":"Ежедневно")+" издание"+(L&&hi?" · "+hi:"");
+  $("hi").textContent=(edition(x.date))+" издание"+(L&&hi?" · "+hi:"");
   $("more").innerHTML=paras(ss.join(" "));
   $("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),x.figures));
   const A=take("Акции");$("stk").hidden=!A;$("cdbl").hidden=!!A;

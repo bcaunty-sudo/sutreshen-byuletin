@@ -127,7 +127,7 @@ function show(id){
   const dk=cut>25?cap(f.slice(cut+2)):L&&f.length<=95&&ss.length>1&&ss[0].length<=200&&ss.slice(1).join(" ").length>=250?ss.shift():"";$("deck").textContent=dk;$("deck").hidden=!dk;
   $("hi").textContent=(edition(x.date))+" издание"+(L&&hi?" · "+hi:"");
   $("more").innerHTML=paras(ss.join(" "));
-  $("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),x.figures));
+  const sun=day(x.date).getDay()===0;$("ch1").querySelector("h3").textContent=sun?"Движенията за седмицата":"Движенията за деня";$("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),sun?x.week:x.figures));
   const A=take("Акции");$("stk").hidden=!A;$("cdbl").hidden=!!A;
   if(A){$("stkt").innerHTML=paras(A.p,true);$("stkw").classList.toggle("solo",!bars($("sbars"),$("ch2"),x.stocks))}
   const W=take("На фокус")||take("Фокус на деня")||take("На радара")||take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;$("tdbl").hidden=false;

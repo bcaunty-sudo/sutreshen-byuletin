@@ -29,7 +29,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;border-bottom:1px solid var(--rule);padding-bottom:6px;font:700 16px "Oswald","Arial Narrow",sans-serif}
 .mast h1{font:400 clamp(37px,8vw,101px)/1.12 "Oranienbaum",Georgia,serif;letter-spacing:0;text-align:center;border-bottom:5px solid var(--rule);margin-bottom:5px;text-wrap:balance}@media(min-width:620px){.mast h1{white-space:nowrap}}
 .photo{display:block;width:100%;height:clamp(112px,16.8vw,202px);object-fit:cover;border:1px solid var(--rule)}
-.tape i{font-style:normal}.tape.none{justify-content:center}.tape .u{color:#5fd08a}.tape .d{color:#ff6f61}
+.tape i{font-style:normal}.tape.none{justify-content:center}.tape .from{color:#b9b4a8}@media(max-width:1200px){.tape .from{flex:1 0 100%;text-align:center}}.tape .u{color:#5fd08a}.tape .d{color:#ff6f61}
 .tape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 18px;background:var(--ink);color:var(--bg);padding:8px 14px;margin-top:4px;font:400 16px "Oswald","Arial Narrow",sans-serif;white-space:nowrap}
 .bar{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px}.bar select{flex:1 1 190px;max-width:290px}.gap{flex:1 1 0}
 @media(max-width:760px){.gap{display:none}}
@@ -111,8 +111,8 @@ function show(id){
   const S=[...(x.sections||[])],take=h=>{const i=S.findIndex(s=>s.h===h);return i<0?null:S.splice(i,1)[0]};
   $("day").textContent=cap(long(x.date));
   $("score").textContent=Number.isFinite(x.score)?`Оценка ${x.score}/100`:"";
-  const q=(x.figures||[]).filter(f=>Number.isFinite(f.pct)&&!/^(Russell|WTI)/.test(f.label));$("tape").hidden=false;$("tape").classList.toggle("none",!q.length);
-  $("tape").innerHTML=q.map(f=>`<span><b>${esc(f.label.replace(" 24 ч.",""))}</b> <i class="${f.pct<0?"d":"u"}">${f.pct<0?"▼":"▲"}</i> ${esc(num(Math.abs(f.pct)))}%</span>`).join("")||"<span>Няма налични данни от вчерашния ден</span>";
+  const fg=a=>(a.figures||[]).filter(f=>Number.isFinite(f.pct)&&!/^(Russell|WTI)/.test(f.label)),fx=all.find(a=>a.date<=x.date&&fg(a).length),q=fx?fg(fx):[];$("tape").hidden=false;$("tape").classList.toggle("none",!q.length);
+  if(!q.length)$("tape").innerHTML="<span>Няма налични данни от вчерашния ден</span>";else $("tape").innerHTML=(fx&&fx!==x?`<span class="from">Последни данни, брой от ${esc(day(fx.date).toLocaleDateString("bg-BG",{day:"numeric",month:"long"}))}</span>`:"")+q.map(f=>`<span><b>${esc(f.label.replace(" 24 ч.",""))}</b> <i class="${f.pct<0?"d":"u"}">${f.pct<0?"▼":"▲"}</i> ${esc(num(Math.abs(f.pct)))}%</span>`).join("");
   const L=take("Двигател на деня"),body=L?L.p:(x.intro||S.shift()?.p||""),ss=sent(body.replace(/\n/g," ")),f=ss.shift()||"";
   const cut=f.length>95?[...f.matchAll(/, (?:след като|защото|докато|но|а|(?:подкрепен|воден|натиснат|тласнат|подтикнат)[аио]? от) /g)].map(m=>m.index).filter((v,k)=>!k||v<=95).pop()??-1:-1;
   $("head").textContent=cut>25?f.slice(0,cut):f.replace(/\.$/,"");

@@ -161,8 +161,8 @@ const c=mem.get("spb-last");if(Array.isArray(c)&&c.length)load(c,false);else $("
 data();
 }
 
-/* празникът се центрира спрямо самите редове текст, не спрямо колоната */
-function festFix(){const w=document.getElementById("wt"),f=w&&w.querySelector(".fest");if(!f)return;let L=1e9,R=0;w.querySelectorAll("p:not(.fest)").forEach(p=>{const r=document.createRange();r.selectNodeContents(p);for(const c of r.getClientRects())if(c.width){L=Math.min(L,c.left);R=Math.max(R,c.right)}});if(R<=L)return;f.style.transform="";const b=f.getBoundingClientRect();f.style.transform="translateX("+((L+R)/2-(b.left+b.right)/2)+"px)"}
+/* празникът и двата радара се центрират спрямо самите редове текст */
+function festFix(){const w=document.getElementById("wt"),f=w.querySelector(".fest");let L=1e9,R=0,T=1e9,B=-1e9;w.querySelectorAll("p:not(.fest)").forEach(p=>{const r=document.createRange();r.selectNodeContents(p);for(const c of r.getClientRects())if(c.width){L=Math.min(L,c.left);R=Math.max(R,c.right);T=Math.min(T,c.top);B=Math.max(B,c.bottom)}});if(R<=L)return;if(f){f.style.transform="";const b=f.getBoundingClientRect();f.style.transform="translateX("+((L+R)/2-(b.left+b.right)/2)+"px)"}document.querySelectorAll(".watch.r .rad").forEach(s=>{s.style.transform="";const b=s.getBoundingClientRect();s.style.transform="translateY("+((T+B)/2-(b.top+b.bottom)/2)+"px)"})}
 new MutationObserver(festFix).observe(document.getElementById("wt"),{childList:true});
 new ResizeObserver(festFix).observe(document.getElementById("wt"));
 if(document.fonts)document.fonts.ready.then(festFix);festFix();

@@ -122,8 +122,8 @@ function show(id){
   $("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),x.figures));
   const A=take("Акции");$("stk").hidden=!A;$("cdbl").hidden=!!A;
   if(A){$("stkt").innerHTML=paras(A.p,true);$("stkw").classList.toggle("solo",!bars($("sbars"),$("ch2"),x.stocks))}
-  const W=take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;
-  if(W){$("wh").textContent=W.h;let fest="";const wp=W.p.replace(/((?:затваря|затворен)[^.]*?),? заради ([^.]+)\./,(_,a,b)=>{fest=b.replace(/^Деня /,"Ден ");return a+"."});$("wt").innerHTML=paras(wp)+(fest?`<p class="fest">${esc(fest)}</p>`:"")}
+  const W=take("На радара")||take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;
+  if(W){$("wh").textContent=W.h==="Какво да следиш"?"На радара":W.h;let fest="";const wp=W.p.replace(/((?:затваря|затворен)[^.]*?),? заради ([^.]+)\./,(_,a,b)=>{fest=b.replace(/^Деня /,"Ден ");return a+"."});$("wt").innerHTML=paras(wp)+(fest?`<p class="fest">${esc(fest)}</p>`:"")}
   const H=take("На този ден");$("hist").hidden=!H;if(H){$("ht").innerHTML=paras(H.p);$("hd").textContent=H.p.match(/\d{1,2} [а-я]+ \d{4} г\./)?.[0]||""}
   $("pair").hidden=$("pdbl").hidden=!W&&!H;
   const M=take("Сентимент");if(M)S.push(M);

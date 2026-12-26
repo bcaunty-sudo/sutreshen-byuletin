@@ -120,7 +120,7 @@ function show(id){
   const cut=f.length>95?[...f.matchAll(/, (?:след като|защото|докато|но|а|(?:подкрепен|воден|натиснат|тласнат|подтикнат)[аио]? от) /g)].map(m=>m.index).filter((v,k)=>!k||v<=95).pop()??-1:-1;
   $("head").textContent=cut>25?f.slice(0,cut):f.replace(/\.$/,"");
   const dk=cut>25?cap(f.slice(cut+2)):L&&f.length<=95&&ss.length>1&&ss[0].length<=200&&ss.slice(1).join(" ").length>=250?ss.shift():"";$("deck").textContent=dk;$("deck").hidden=!dk;
-  $("hi").textContent=L?hi:"";$("hi").hidden=!L||!hi;
+  $("hi").textContent="Ежедневно издание"+(L&&hi?" · "+hi:"");
   $("more").innerHTML=paras(ss.join(" "));
   $("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),x.figures));
   const A=take("Акции");$("stk").hidden=!A;$("cdbl").hidden=!!A;

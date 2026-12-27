@@ -52,7 +52,7 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 <style>
 .lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);padding-block:14px 34px}
 .lead h2{font-weight:700;font-size:clamp(28px,3.75vw,46px);line-height:1.06;margin-bottom:.4em}
-.deck{font:700 1.2em/1.32 "Bitter",Georgia,serif}.lead h2:has(+.deck:not([hidden])){margin-bottom:.26em}#more p{text-align:justify;hyphens:auto}#more p:first-child::first-letter{font:700 3.5em/.8 "Bitter",Georgia,serif;float:left;padding:.07em .1em 0 0}.solo{grid-template-columns:minmax(0,800px)}
+.deck{text-wrap:pretty;font:700 1.2em/1.32 "Bitter",Georgia,serif}.lead h2:has(+.deck:not([hidden])){margin-bottom:.26em}#more p{text-align:justify;hyphens:auto}#more p:first-child::first-letter{font:700 3.5em/.8 "Bitter",Georgia,serif;float:left;padding:.07em .1em 0 0}.solo{grid-template-columns:minmax(0,800px)}
 .ch h3{font-size:23px;margin-bottom:2px}.ch .s{color:var(--soft)}
 .row{display:grid;grid-template-columns:minmax(76px,118px) minmax(0,1fr) 62px;gap:10px;align-items:center;min-height:33px;border-top:1px solid var(--hair);font:16px "PT Sans",Arial,sans-serif}
 .tr{position:relative;height:15px}.tr::before{content:"";position:absolute;left:50%;inset-block:-9px;border-left:1px solid var(--rule)}
@@ -124,11 +124,11 @@ function show(id){
   const L=take("Двигател на деня"),hi0=String(x.intro||"").replace(/^\s*Добро утро[^!.\n]*[!.]\s*/,"").replace(/^Ето картината за [^.\n]*\.\s*/,"").trim(),hi=hi0.replace(/^Неделя е, затова[^.]*\.\s*/,"")||(hi0?"Обзор на седмицата.":""),body=L?L.p:(hi||"Пазарите днес."),ss=sent(body.replace(/\n/g," ")),f=ss.shift()||"";
   const cut=f.length>95?[...f.matchAll(/, (?:след като|защото|докато|но|а|(?:подкрепен|воден|натиснат|тласнат|подтикнат)[аио]? от) /g)].map(m=>m.index).filter((v,k)=>!k||v<=95).pop()??-1:-1;
   $("head").textContent=cut>25?f.slice(0,cut):f.replace(/\.$/,"");
-  const dk=cut>25?cap(f.slice(cut+2)):L&&f.length<=95&&ss.length>1&&ss[0].length<=200&&ss.slice(1).join(" ").length>=250?ss.shift():"";$("deck").textContent=dk;$("deck").hidden=!dk;
+  const dk=cut>25?cap(f.slice(cut+2)):L&&x.deck!=null?ss.splice(0,x.deck).join(" "):L&&f.length<=95&&ss.length>1&&ss[0].length<=200&&ss.slice(1).join(" ").length>=250?ss.shift():"";$("deck").textContent=dk;$("deck").hidden=!dk;
   $("hi").textContent=(edition(x.date))+" издание"+(L&&hi?" · "+hi:"");
   /* неделя и понеделник: обзорът е по абзаци, първите два са до графиката, останалите продължават в колоните; в неделя поуката е на цял ред (Zaho, 27.12.2026) */
   const sp=!L&&day(x.date).getDay()<2?body.split("\n").map(s=>s.trim()).filter(Boolean):[],run=sp.length>3?sp.slice(2):[];
-  if(sp.length>1){const h=sent(sp[0]);h.shift();$("more").innerHTML=paras([h.join(" "),...sp.slice(1,run.length?2:9)].filter(Boolean).join("\n"))}else $("more").innerHTML=paras(ss.join(" "));
+  if(sp.length>1){const h=sent(sp[0]);h.shift();if(!dk&&h.length){/* краят на първия абзац е подзаглавие; от 28.12 авторът казва колко изречения (deck), защото трябва да потвърждават и обясняват заглавието (Zaho, 27.12.2026) */const d=x.deck!=null?h.splice(0,x.deck).join(" "):h.join(" ").length<=200?h.splice(0).join(" "):h[0].length<=200?h.shift():"";$("deck").textContent=d.replace(/S&P 500/g,"S&P 500").replace(/ с (?=\d)/g," с ");$("deck").hidden=!d}$("more").innerHTML=paras([h.join(" "),...sp.slice(1,run.length?2:9)].filter(Boolean).join("\n"))}else $("more").innerHTML=paras(ss.join(" "));
   const Y=day(x.date).getDay()===0?take("Поука от седмицата"):null;$("less").hidden=$("ldbl").hidden=!Y;if(Y){$("lh").textContent=Y.h;$("lt").innerHTML=paras(Y.p)}
   const sun=day(x.date).getDay()===0;$("ch1").querySelector("h3").textContent=sun?"Движенията за седмицата":"Движенията за деня";$("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),sun?x.week:x.figures));
   const A=take("Акции");$("stk").hidden=!A;$("cdbl").hidden=!!A;

@@ -21,6 +21,11 @@ button,select{font:16px "PT Sans",Arial,sans-serif;min-height:44px;color:var(--i
 button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;cursor:default}
 :focus-visible{outline:3px solid var(--soft);outline-offset:2px}select option{color:#191817;background:#fff}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* „Поука“ е със същите места на заглавието и текста като „На фокус“ (Zaho, 27.12.2026) */
+@media(min-width:761px){#less.watch{padding:0;--pl:calc((min(1240px,92vw) - var(--cw,min(1240px,92vw)))/2)}#less .w{grid-template-columns:163.4px 33px minmax(0,1fr);grid-template-rows:minmax(84px,auto);gap:0 14px;align-items:center}#lh{grid-column:1/3;grid-row:1;justify-self:center;margin:0 -14px 0 39px;transform:translateX(-12px)}#lt{grid-column:3;grid-row:1;padding:18px 32px 18px 0}#less #lt p{width:fit-content;margin-inline:auto}}
+@media(min-width:1060px){#less .w{grid-template-columns:calc(var(--cw,min(1240px,92vw))*2/9 - 50.1px + var(--pl)) 33px minmax(0,1fr)}}
+@media(min-width:1060px) and (max-width:1279px){#less #lh{font-size:clamp(30px,6.2vw - 38px,38px)}}
+@media(max-width:760px){#less.watch{padding:17px 21px 19px}#less .w{gap:0}#less #lh{text-align:left;margin-bottom:9.4px}}
 </style>
 </head>
 <body>
@@ -212,7 +217,7 @@ new MutationObserver(()=>{evenCols();leadLevel()}).observe(document.getElementBy
 new MutationObserver(()=>{evenCols();leadLevel()}).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});
 if(document.fonts){document.fonts.ready.then(()=>{evenCols();leadLevel()});document.fonts.addEventListener("loadingdone",()=>{evenCols();leadLevel()})}
 /* „На фокус“ е широк колкото текста в колоните горе */
-new ResizeObserver(()=>{const c=document.getElementById("cols"),s=getComputedStyle(c),v=c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);if(v>0)for(const i of["watch","stk"])document.getElementById(i).style.setProperty("--cw",v+"px")}).observe(document.getElementById("cols"));
+new ResizeObserver(()=>{const c=document.getElementById("cols"),s=getComputedStyle(c),v=c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight);if(v>0)for(const i of["watch","stk","less"])document.getElementById(i).style.setProperty("--cw",v+"px")}).observe(document.getElementById("cols"));
 new MutationObserver(festFix).observe(document.getElementById("wt"),{childList:true});
 new ResizeObserver(festFix).observe(document.getElementById("wt"));
 if(document.fonts)document.fonts.ready.then(festFix);festFix();

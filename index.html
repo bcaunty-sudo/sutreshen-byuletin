@@ -58,11 +58,11 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 .tr{position:relative;height:15px}.tr::before{content:"";position:absolute;left:50%;inset-block:-9px;border-left:1px solid var(--rule)}
 .tr i{position:absolute;inset-block:0;border:1px solid var(--up);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%231c6b43' d='M0 0h1v1H0zM1 1h1v1H1zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM3 3h1v1H3z'/%3E%3C/svg%3E");left:50%}.tr i.d{border-color:var(--dn);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill='%23b3241b' d='M0 0h1v1H0zM1 1h1v1H1zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM3 3h1v1H3z'/%3E%3C/svg%3E");left:auto;right:50%}@media(min-resolution:1.3dppx){.tr i{background:repeating-linear-gradient(125deg,var(--up) 0 1px,#0000 1px 2.8px),repeating-linear-gradient(55deg,var(--up) 0 1px,#0000 1px 2.8px)}.tr i.d{background:repeating-linear-gradient(125deg,var(--dn) 0 1px,#0000 1px 2.8px),repeating-linear-gradient(55deg,var(--dn) 0 1px,#0000 1px 2.8px)}}
 .row b{text-align:right;color:var(--up);white-space:nowrap}.row b.d{color:var(--dn)}.row b.f{color:var(--soft)}
-@media(max-width:760px){.lead{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px){.lead:not(.solo){--g:clamp(24px,4vw,56px);display:flow-root}.lead:not(.solo) #ch1{float:right;width:calc((100% - var(--g))*5/12);margin:0 0 20px var(--g)}}/* текстът обгръща графиката отляво и отдолу (Zaho, 27.12.2026) */
+@media(max-width:760px){#ch1{order:2}.lead{grid-template-columns:minmax(0,1fr)}}
 </style>
 <main id="main" aria-live="polite">
-<section class="w lead" id="lead"><div><p class="s" id="hi"></p><h2 id="head"></h2><p class="deck" id="deck"></p><div id="more"></div></div>
-<div class="ch" id="ch1"><h3>Движенията за деня</h3><p class="s">Промяна в проценти</p><div id="bars"></div></div></section>
+<section class="w lead" id="lead"><div class="ch" id="ch1"><h3>Движенията за деня</h3><p class="s">Промяна в проценти</p><div id="bars"></div></div><div><p class="s" id="hi"></p><h2 id="head"></h2><p class="deck" id="deck"></p><div id="more"></div></div></section>
 <style>
 .stk .w{border-block:3px double var(--rule);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);padding:28px max(0px,calc((min(1240px,92vw) - var(--cw,min(1240px,92vw)))/2));max-width:min(1240px,92vw)}
 .stk h2,.cols h2{font-size:27px;line-height:1.15;margin-bottom:.35em}.stk .solo{grid-template-columns:minmax(0,800px)}
@@ -190,7 +190,7 @@ const sum=Array(n).fill(0);for(const q of jobs)sum[q[2]]+=q[3];const todo=jobs.f
 const h0=parseFloat(s.height);C.style.columnFill="auto";for(const[e,k,x,w,m]of todo)e.style[k]=m+(miss[x]-.5)*w/sum[x]+"px";
 for(const x of[0,3,6]){C.style.height=h0+x+"px";if(scan().k===o.k&&C.scrollWidth<=C.clientWidth+1)return}clear()}
 /* „Движенията за деня“ е изравнено по горния край на буквите в голямото заглавие */
-function leadLevel(){const c=document.getElementById("ch1"),h=document.querySelector("#lead h2"),k=c.querySelector("h3");c.style.marginTop="";if(!c.offsetWidth||!h||!h.offsetWidth||c.getBoundingClientRect().left<h.getBoundingClientRect().right-4)return;
+function leadLevel(){const c=document.getElementById("ch1"),h=document.querySelector("#lead h2"),k=c.querySelector("h3");c.style.marginTop="";if(!c.offsetWidth||!h||!h.offsetWidth||getComputedStyle(c).float==="none")return;
 const base=e=>{const s=document.createElement("span");s.style.display="inline-block";e.prepend(s);const y=s.getBoundingClientRect().bottom;s.remove();return y},cx=document.createElement("canvas").getContext("2d"),cap=e=>{const s=getComputedStyle(e);cx.font=s.fontWeight+" "+s.fontSize+" "+s.fontFamily;return cx.measureText("Н").actualBoundingBoxAscent},d=base(h)-cap(h)-base(k)+cap(k);if(Math.abs(d)<300)c.style.marginTop=d+"px"}
 let ecW=0;new ResizeObserver(()=>{const w=document.getElementById("cols").clientWidth;if(w!==ecW){ecW=w;evenCols();leadLevel()}}).observe(document.getElementById("cols"));
 new MutationObserver(()=>{evenCols();leadLevel()}).observe(document.getElementById("cols"),{childList:true});

@@ -111,7 +111,7 @@ const cap=s=>s.charAt(0).toUpperCase()+s.slice(1),num=n=>Number(n).toLocaleStrin
 const sent=t=>t.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/);
 let all=[],cur=null;
 /* число и мярката му не се делят между два реда: $49 300, $7,6 млн. (27.12.2026) */
-const whole=v=>typeof v==="string"?v.replace(/(\d) (?=\d{3}(?!\d)|(?:хил|млн|млрд|трлн)(?![а-я]))/g,"$1\u00a0").replace(/(\d)-(?=\d)/g,"$1-\u2060"):Array.isArray(v)?v.map(whole):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,w])=>[k,whole(w)])):v;
+const whole=v=>typeof v==="string"?/^\d{4}-\d\d-\d\d$/.test(v)?v:v.replace(/(\d) (?=\d{3}(?!\d)|(?:хил|млн|млрд|трлн)(?![а-я]))/g,"$1\u00a0").replace(/(\d)-(?=\d)/g,"$1-\u2060"):Array.isArray(v)?v.map(whole):v&&typeof v==="object"?Object.fromEntries(Object.entries(v).map(([k,w])=>[k,whole(w)])):v;
 
 const bars=(el,box,list)=>{
   const ok=(list||[]).filter(x=>Number.isFinite(x.pct)),mx=Math.max(1,...ok.map(x=>Math.abs(x.pct)));

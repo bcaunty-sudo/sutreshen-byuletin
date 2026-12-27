@@ -25,6 +25,8 @@ button:hover:not(:disabled){background:var(--field)}button:disabled{opacity:.35;
 @media(min-width:761px){#less.watch{padding:0;--pl:calc((min(1240px,92vw) - var(--cw,min(1240px,92vw)))/2)}#less .w{grid-template-columns:163.4px 33px minmax(0,1fr);grid-template-rows:minmax(84px,auto);gap:0 14px;align-items:center}#lh{grid-column:1/3;grid-row:1;justify-self:center;margin:0 -14px 0 39px;transform:translateX(-12px)}#lt{grid-column:3;grid-row:1;padding:18px 32px 18px 0}#less #lt p{width:fit-content;margin-inline:auto}}
 @media(min-width:1060px){#less .w{grid-template-columns:calc(var(--cw,min(1240px,92vw))/3 - 68.3px + var(--pl)) 33px minmax(0,1fr)}}
 @media(max-width:760px){#less.watch{padding:17px 21px 19px}#less .w{gap:0}#less #lh{text-align:left;margin-bottom:9.4px}}
+/* точките в „Следващата седмица“ (Zaho, 27.12.2026) */
+#wt p.pt:not(.fest){position:relative;padding-left:20px;margin:0 0 7px;text-align:left;hyphens:manual;text-indent:0}#wt p.pt:last-child{margin-bottom:0}#wt p.pt::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;border-radius:50%;background:currentColor}
 /* „Следващата седмица“ е подредена като „Поука“, без рамка (Zaho, 27.12.2026) */
 @media(min-width:761px){#watch:not(.r){--pl:calc((min(1240px,92vw) - var(--cw,min(1240px,92vw)))/2)}#watch:not(.r) .w{grid-template-columns:163.4px 33px minmax(0,1fr);gap:0 14px;align-items:center;padding:0}#watch:not(.r) .wt0{grid-column:1/3;grid-row:1;justify-self:center;margin:0 -14px 0 39px;transform:translateX(-12px)}#watch:not(.r) #wr{display:block;grid-column:3;grid-row:1;padding:18px 32px 18px 0}#watch:not(.r) #wt{width:auto}#watch:not(.r) #wt p{max-width:none}}
 @media(min-width:1060px){#watch:not(.r) .w{grid-template-columns:calc(var(--cw,min(1240px,92vw))/3 - 68.3px + var(--pl)) 33px minmax(0,1fr)}}
@@ -119,7 +121,7 @@ const bars=(el,box,list)=>{
   el.innerHTML=ok.map(x=>{const c=x.pct<0?"d":Math.abs(x.pct)<.05?"f":"";return `<div class="row"><span>${esc(x.label)}</span><span class="tr"><i class="${x.pct<0?"d":""}" style="width:${Math.max(.6,Math.abs(x.pct)/mx*49)}%"></i></span><b class="${c}">${x.pct<0?"−":"+"}${esc(num(Math.abs(x.pct)))}%</b></div>`}).join("");
   return !!ok.length;
 };
-const paras=(t,stocks)=>(stocks?sent(t).reduce((g,s)=>{!g.length||/^[A-Z]{1,5}(?= [(а-я])/.test(s)?g.push(s):g[g.length-1]+=" "+s;return g},[]):String(t).split("\n")).filter(Boolean).map(p=>`<p>${esc(p).replace(/^\*\*([^*]+)\*\*/,"<b>$1</b>").replace(/\*\*/g,"").replace(/^([A-Z]{1,5})(?= \()/,"<b>$1</b>")}</p>`).join("");
+const paras=(t,stocks)=>(stocks?sent(t).reduce((g,s)=>{!g.length||/^[A-Z]{1,5}(?= [(а-я])/.test(s)?g.push(s):g[g.length-1]+=" "+s;return g},[]):String(t).split("\n")).filter(Boolean).map(p=>`<p${/^- /.test(p)?' class="pt"':""}>${esc(p.replace(/^- /,"")).replace(/^\*\*([^*]+)\*\*/,"<b>$1</b>").replace(/\*\*/g,"").replace(/^([A-Z]{1,5})(?= \()/,"<b>$1</b>")}</p>`).join("");
 
 function show(id){
   const x=whole(all.find(a=>a.date===id)||0);if(!x)return;cur=id;

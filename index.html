@@ -192,11 +192,11 @@ for(const x of[0,3,6]){C.style.height=h0+x+"px";if(scan().k===o.k&&C.scrollWidth
 /* „Движенията за деня“ е изравнено по горния край на буквите в голямото заглавие */
 function leadLevel(){const c=document.getElementById("ch1"),h=document.querySelector("#lead h2"),k=c.querySelector("h3");c.style.marginTop="";if(!c.offsetWidth||!h||!h.offsetWidth||matchMedia("(max-width:760px)").matches)return;
 const base=e=>{const s=document.createElement("span");s.style.display="inline-block";e.prepend(s);const y=s.getBoundingClientRect().bottom;s.remove();return y},cx=document.createElement("canvas").getContext("2d"),cap=e=>{const s=getComputedStyle(e);cx.font=s.fontWeight+" "+s.fontSize+" "+s.fontFamily;return cx.measureText("Н").actualBoundingBoxAscent},d=base(h)-cap(h)-base(k)+cap(k);if(Math.abs(d)<300)c.style.marginTop=d+"px";
-/* само едно или две изречения под графиката остават в колоната си; от три нататък текстът минава под нея (Zaho, 27.12.2026) */
+/* до три изречения под графиката остават в колоната си; при над три текстът минава под нея (Zaho, 27.12.2026) */
 const L=document.getElementById("lead");L.classList.add("nw");const end=document.getElementById("bars").getBoundingClientRect().bottom+4;let n=0;
 for(const p of document.querySelectorAll("#more p")){let o=0;const T=[],w=document.createTreeWalker(p,4);for(let x;x=w.nextNode();){T.push([x,o]);o+=x.length}
 const s=p.textContent;let at=0;for(const q of s.split(/(?<=[.!?])\s+(?=[A-ZА-Я])/)){const e=s.indexOf(q,at)+q.length;at=e;const [x,b]=T.filter(v=>v[1]<e).pop()||[];if(!x)continue;const g=document.createRange();g.setStart(x,e-b-1);g.setEnd(x,e-b);if(g.getBoundingClientRect().bottom>end)n++}}
-L.dataset.under=n;L.classList.toggle("nw",n<3)}
+L.dataset.under=n;L.classList.toggle("nw",n<4)}
 let ecW=0;new ResizeObserver(()=>{const w=document.getElementById("cols").clientWidth;if(w!==ecW){ecW=w;evenCols();leadLevel()}}).observe(document.getElementById("cols"));
 new MutationObserver(()=>{evenCols();leadLevel()}).observe(document.getElementById("cols"),{childList:true});
 new MutationObserver(()=>{evenCols();leadLevel()}).observe(document.documentElement,{attributes:true,attributeFilter:["style","class"]});

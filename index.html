@@ -161,6 +161,7 @@ function show(id){
   $("pair").hidden=!W&&!H;$("pdbl").hidden=!H||!!W;/* без двойна линия под „Следващата седмица“ и „На фокус“ (Zaho, 27.12.2026) */
   const M=take("Сентимент");if(M)S.push(M);
   if(run.length)$("cdbl").hidden=true;$("cols").classList.toggle("nl",run.length>0);$("lead").classList.toggle("nl",run.length>0);/* без двойна линия над колоните в неделя и понеделник (Zaho, 27.12.2026) */
+  if(x.date==="2026-12-28")$("tdbl").hidden=$("pdbl").hidden=true;/* само в този брой: без двойните линии над „На този ден“ (Zaho, 28.12.2026) */
   $("cols").innerHTML=(run.length?`<article class="run">${paras(run.join("\n"))}</article>`:"")+S.map(s=>`<article${s===M?' class="sent"':""}><h2>${esc(s.h)}</h2>${paras(s.p)}</article>`).join("");
   $("trt").textContent=x.trader||"";$("tr").hidden=!x.trader;$("src").textContent=x.sources||"";
   /* поправките остават само в данните на броя, не се показват (Zaho, 27.12.2026) */

@@ -154,7 +154,9 @@ function show(id){
   $("score").textContent=Number.isFinite(x.score)?`Оценка ${x.score}/100`:"";
   /* лентата: неделя и понеделник седмичните проценти, вторник до събота дневните, след празник последните дневни с датата им (Zaho, 26.12.2026) */
   const wkd=day(x.date).getDay(),wk=wkd<2,dy=a=>(a.figures||[]).filter(f=>Number.isFinite(f.pct)).length,wx=all.find(a=>a.date<=x.date&&(wk?(a.week||[]).length&&day(x.date)-day(a.date)<=864e5*1.1:dy(a)));
-  const q=((wk?wx?.week:wx?.figures)||[]).filter(f=>Number.isFinite(f.pct)&&!/^(Russell|WTI)/.test(f.label));
+  const src=(wk?wx?.week:wx?.figures)||[],vix=src.find(f=>f.label==="VIX"&&f.level>16&&Number.isFinite(f.pct));
+  /* VIX над 16 стои на мястото на Dow в лентата; WTI го няма; "Чипове SOX" се изписва "SOX" (Zaho, 1.01.2027) */
+  const q=src.filter(f=>Number.isFinite(f.pct)&&!/^(Russell|WTI|VIX)/.test(f.label)).map(f=>f.label==="Dow"&&vix?vix:f.label==="Чипове SOX"?{...f,label:"SOX"}:f);
   $("tape").hidden=false;$("tape").classList.toggle("none",!q.length);
   $("tape").innerHTML=q.length?(wk?'<span class="from">Седмични проценти</span>':wx.date!==x.date?`<span class="from">Данните са от ${esc(lastSes(wx.date).toLocaleDateString("bg-BG",{day:"numeric",month:"long"}))}</span>`:"")+q.map(f=>`<span><b>${esc(f.label.replace(" 24 ч.",""))}</b> <i class="${f.pct<0?"d":"u"}">${f.pct<0?"▼":"▲"}</i> ${esc(num(Math.abs(f.pct)))}%</span>`).join(""):wk?"<span>Няма налични данни за седмицата</span>":"<span>Няма налични данни от вчерашния ден</span>";
   const L=take("Двигател на деня"),hi0=String(x.intro||"").replace(/^\s*Добро утро[^!.\n]*[!.]\s*/,"").replace(/^Ето картината за [^.\n]*\.\s*/,"").trim(),hi=hi0.replace(/^Неделя е, затова[^.]*\.\s*/,"")||(hi0?"Обзор на седмицата.":""),body=L?L.p:(hi||"Пазарите днес."),ss=sent(body.replace(/\n/g," ")),f=ss.shift()||"";
@@ -166,7 +168,7 @@ function show(id){
   const sp=!L&&day(x.date).getDay()<2?body.split("\n").map(s=>s.trim()).filter(Boolean):[],run=sp.length>3?sp.slice(2):[];
   if(sp.length>1){const h=sent(sp[0]);h.shift();if(!dk&&h.length){/* краят на първия абзац е подзаглавие; от 28.12 авторът казва колко изречения (deck), защото трябва да потвърждават и обясняват заглавието (Zaho, 27.12.2026) */const d=x.deck!=null?h.splice(0,x.deck).join(" "):h.join(" ").length<=200?h.splice(0).join(" "):h[0].length<=200?h.shift():"";$("deck").textContent=d.replace(/S&P 500/g,"S&P 500").replace(/ с (?=\d)/g," с ");$("deck").hidden=!d}$("more").innerHTML=paras([h.join(" "),...sp.slice(1,run.length?2:9)].filter(Boolean).join("\n"))}else $("more").innerHTML=paras(ss.join(" "));
   const Y=day(x.date).getDay()===0?take("Поука от седмицата"):null;$("less").hidden=!Y;if(Y){$("lh").textContent=Y.h;$("lt").innerHTML=paras(Y.p)}
-  const sun=day(x.date).getDay()===0;$("ch1").querySelector("h3").textContent=sun?"Движенията за седмицата":"Движенията за деня";$("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),sun?x.week:x.figures));
+  const sun=day(x.date).getDay()===0;$("ch1").querySelector("h3").textContent=sun?"Движенията за седмицата":"Движенията за деня";$("lead").classList.toggle("solo",!bars($("bars"),$("ch1"),((sun?x.week:x.figures)||[]).filter(f=>f.label!=="WTI")));
   const A=take("Акции");$("stk").hidden=!A;$("cdbl").hidden=!!A;
   if(A){$("stkt").innerHTML=paras(A.p,true);$("stkw").classList.toggle("solo",!bars($("sbars"),$("ch2"),x.stocks))}
   const W=take("На фокус")||take("Фокус на деня")||take("На радара")||take("Какво да следиш")||take("Следващата седмица");$("watch").hidden=!W;$("tdbl").hidden=!$("less").hidden||!!W;/* поуката е в рамка, без двойни линии отгоре и отдолу (Zaho, 27.12.2026) */

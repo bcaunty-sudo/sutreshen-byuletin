@@ -221,7 +221,7 @@ function leafFix(){const D=[...document.querySelectorAll(".wd")];D.forEach(d=>{d
   D.forEach((d,i)=>{d.style.flex="0 0 auto";d.querySelector("div").style.width=Math.max(W[i],67)+"px"})}
 function festFix(){leafFix();const f=document.querySelector("#wt .fest"),d=document.querySelector("#watch.r .w"),t=document.getElementById("wt");t.style.transform=t.style.maxWidth="";t.classList.remove("fc");if(f)f.style.transform="";if(!d)return;
   /* краткото съобщение за почивен ден също е центрирано спрямо радара, без да застъпва заглавието (Zaho, 1.01.2027) */
-  if(t.textContent.length<200){t.classList.add("fc");const r=d.getBoundingClientRect(),c=(r.left+r.right)/2;if(matchMedia("(min-width:761px)").matches)t.style.maxWidth=2*(c-document.getElementById("wh").getBoundingClientRect().right-24)+"px";const w=t.getBoundingClientRect();t.style.transform="translateX("+(c-(w.left+w.right)/2)+"px)"}
+  if(t.textContent.length<(f?200:100)){t.classList.add("fc");const r=d.getBoundingClientRect(),c=(r.left+r.right)/2;if(matchMedia("(min-width:761px)").matches)t.style.maxWidth=2*(c-document.getElementById("wh").getBoundingClientRect().right-24)+"px";const w=t.getBoundingClientRect();t.style.transform="translateX("+(c-(w.left+w.right)/2)+"px)"}
   if(!f)return;const b=f.getBoundingClientRect(),q=d.getBoundingClientRect();f.style.transform="translateX("+((q.left+q.right)/2-(b.left+b.right)/2)+"px)"}
 /* Колоните свършват на един ред: липсващото (до ~2 реда) се разпределя между секциите в колоната */
 function evenCols(){const C=document.getElementById("cols"),A=[...C.querySelectorAll("article")],H=A.map(a=>a.querySelector("h2")).filter(Boolean),P=[...C.querySelectorAll(".run p+p")],

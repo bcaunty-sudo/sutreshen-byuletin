@@ -80,7 +80,7 @@ body{--hl:color-mix(in srgb,var(--rule) 50%,transparent);--th:1px}@media(min-res
 <style>
 .lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);padding-block:14px 34px}
 .lead h2{font-weight:700;font-size:clamp(28px,3.75vw,46px);line-height:1.06;margin-bottom:.4em}
-.deck{text-wrap:pretty;font:700 1.2em/1.32 "Bitter",Georgia,serif}.lead h2:has(+.deck:not([hidden])){margin-bottom:.26em}#more p{text-align:justify;hyphens:auto}#more p:first-child::first-letter{font:700 3.5em/.8 "Bitter",Georgia,serif;float:left;padding:.07em .1em 0 0}.solo{grid-template-columns:minmax(0,800px)}
+.deck{text-wrap:pretty;font:700 1.2em/1.32 "Bitter",Georgia,serif}.lead h2:has(+.deck:not([hidden])){margin-bottom:.26em}#more p{text-align:justify;hyphens:auto}#more p:first-child::first-letter{font:700 3.5em/.8 "Bitter",Georgia,serif;float:left;padding:.07em .1em 0 0}.solo{grid-template-columns:minmax(0,800px)}.lead.solo{grid-template-columns:minmax(0,1fr)}@media(min-width:761px){#watch.r #wt.fc{padding-top:10px}}
 .ch h3{font-size:23px;margin-bottom:2px}.ch .s{color:var(--soft)}
 .row{display:grid;grid-template-columns:minmax(76px,118px) minmax(0,1fr) 62px;gap:10px;align-items:center;min-height:33px;border-top:1px solid var(--hair);font:16px "PT Sans",Arial,sans-serif}
 .tr{position:relative;height:15px}.tr::before{content:"";position:absolute;left:50%;inset-block:-9px;border-left:1px solid var(--rule)}
@@ -219,10 +219,10 @@ function abbr(h,on){return on?h.replace(/\$\d{1,3}(?:[ \u00a0]\d{3})*(?:[.,]\d+)
 function leafFix(){const D=[...document.querySelectorAll(".wd")];D.forEach(d=>{d.style.flex="";d.querySelector("div").style.width=""});if(!D.length||getComputedStyle(D[0].parentNode).flexDirection==="column")return;
   const W=D.map(d=>{const h=document.createRange();const v=d.querySelector("svg").getBoundingClientRect();let l=v.left,r=v.right;d.querySelectorAll("p").forEach(e=>{h.selectNodeContents(e);for(const q of h.getClientRects()){l=Math.min(l,q.left);r=Math.max(r,q.right)}});return Math.ceil(r-l)+1});
   D.forEach((d,i)=>{d.style.flex="0 0 auto";d.querySelector("div").style.width=Math.max(W[i],67)+"px"})}
-function festFix(){leafFix();const f=document.querySelector("#wt .fest"),d=document.querySelector("#watch.r .w"),t=document.getElementById("wt");t.style.transform=t.style.maxWidth="";t.classList.remove("fc");if(!f)return;f.style.transform="";if(!d)return;
+function festFix(){leafFix();const f=document.querySelector("#wt .fest"),d=document.querySelector("#watch.r .w"),t=document.getElementById("wt");t.style.transform=t.style.maxWidth="";t.classList.remove("fc");if(f)f.style.transform="";if(!d)return;
   /* краткото съобщение за почивен ден също е центрирано спрямо радара, без да застъпва заглавието (Zaho, 1.01.2027) */
   if(t.textContent.length<200){t.classList.add("fc");const r=d.getBoundingClientRect(),c=(r.left+r.right)/2;if(matchMedia("(min-width:761px)").matches)t.style.maxWidth=2*(c-document.getElementById("wh").getBoundingClientRect().right-24)+"px";const w=t.getBoundingClientRect();t.style.transform="translateX("+(c-(w.left+w.right)/2)+"px)"}
-  const b=f.getBoundingClientRect(),q=d.getBoundingClientRect();f.style.transform="translateX("+((q.left+q.right)/2-(b.left+b.right)/2)+"px)"}
+  if(!f)return;const b=f.getBoundingClientRect(),q=d.getBoundingClientRect();f.style.transform="translateX("+((q.left+q.right)/2-(b.left+b.right)/2)+"px)"}
 /* Колоните свършват на един ред: липсващото (до ~2 реда) се разпределя между секциите в колоната */
 function evenCols(){const C=document.getElementById("cols"),A=[...C.querySelectorAll("article")],H=A.map(a=>a.querySelector("h2")).filter(Boolean),P=[...C.querySelectorAll(".run p+p")],
 clear=()=>{C.style.height=C.style.columnFill="";for(const e of[...A,...H,...P])e.style.marginTop=e.style.marginBottom="";for(const e of C.querySelectorAll(".run p"))e.style.lineHeight=""};clear();
